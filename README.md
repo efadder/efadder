@@ -1,8 +1,39 @@
 # João Melo
 
-**Cybersecurity Architect | Cloud Security | AppSec | DevSecOps | GRC | AI Security**
+**Cybersecurity Architect · Cloud Security · AppSec · DevSecOps · GRC · AI Security**
 
-25+ years of experience in Information Technology, with expertise in cybersecurity, cloud security architecture, application security and enterprise risk management.
+I work at the intersection of software, identity and business risk. Over 25 years in technology, one question has stayed with me. **When the code behaves as designed, what can still go wrong for the business?**
+
+## GreatenX · Work in progress
+
+I’m building two private research projects. Both use synthetic examples to make decisions easier to inspect and challenge.
+
+| Project | Question | What I test |
+|---|---|---|
+| **GRI** · GreatenX Risk Intelligence | Did a change introduce a second payment or just a second attempt? | Replay a settlement, count committed effects and withhold judgment when the ledger is unavailable. |
+| **GABI** · Market intelligence | Does a new market signal justify action? | Compare evidence, competing explanations, timing and conflicts of interest before recommending further research. |
+
+My public work includes [an agent approval experiment](https://github.com/efadder/ai-security-governance), [a risk decision replay](https://github.com/efadder/cyber-risk-assessment) and [an executive decision simulator](https://github.com/efadder/cloud-security-dashboard). The full collection is below.
+
+## How I make engineering decisions
+
+- **Premeditatio malorum** · Describe a plausible failure before a change. Define what would disprove it.
+- **Vincit qui se vincit** · Challenge my own conclusions and invite independent review.
+- **Construa-se** · Build one capability at a time. Measure the result and revisit the decision.
+- **Occam’s razor** · Start with the simplest adequate approach. Add complexity when the evidence justifies its cost.
+
+*Anticipation, preparation, vigilance, truth, prudence, adaptation, excellence and deliberate growth guide this work.*
+
+<details>
+<summary>Em português · O que estou construindo</summary>
+
+Na GreatenX, investigo o que uma mudança técnica pode provocar no negócio. O **GRI** compara o comportamento esperado com os efeitos observados. O **GABI** ajuda a distinguir um sinal de mercado de uma necessidade comprovada. Ambos estão em desenvolvimento privado.
+
+Uma convicção orienta meus experimentos. Antes de recomendar uma ação, preciso explicar qual evidência a sustenta, o que ainda desconheço e o que me faria mudar de ideia.
+
+**Simplicidade por concepção. Complexidade por necessidade. Decisões por evidências.**
+
+</details>
 
 ### Areas of Expertise
 
@@ -15,11 +46,7 @@
 - Artificial Intelligence Security
 - Governance, Risk & Compliance
 
-### Philosophy
-
-*Making cybersecurity a business enabler through risk intelligence, engineering excellence and continuous improvement.*
-
-## Projects
+## Public projects
 
 Explore ten offline security engineering demos. Each includes synthetic data, decision logic, regression tests and a reproducible report.
 
