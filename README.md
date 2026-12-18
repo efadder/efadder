@@ -2,26 +2,32 @@
 
 **Cybersecurity Architect · Azure & Entra ID · AppSec · DevSecOps · AI Security · GRC**
 
-After more than 25 years in technology, I keep coming back to one question. **When software behaves as designed, what can still go wrong for the business?** I build small, reproducible experiments to make those risks visible before a change goes live.
+I work at the intersection of software, identity and business risk. In 25+ years in technology, the question I keep asking is **what can still go wrong when a system works exactly as designed?**
 
-## Three decisions to explore
+[Featured experiment](https://github.com/efadder/microsoft-sentinel-detection-library/blob/main/BEHAVIOR.md) · [Ten public labs](#public-projects) · [Em português](#em-português) · [GreatenX](#greatenx)
 
-| Engineering question | What changes in the experiment |
-|---|---|
-| [Can an agent act on a revoked approval?](https://github.com/efadder/ai-security-governance#impact-and-retest) | Revoke a ticket at delivery time or change the document version. The broker blocks the action even though the message still matches. |
-| [When does role eligibility create a conflict?](https://github.com/efadder/entra-id-security-toolkit#impact-and-retest) | A payment preparer becomes eligible to approve. The decision moves from clear to review, then to hold on activation. |
-| [Can an alert rule miss a burst of six events?](https://github.com/efadder/microsoft-sentinel-detection-library#impact-and-retest) | At threshold five, a sliding window catches all three labeled positives. Fixed windows catch two. Both produce zero false alerts in this six-case sample. |
+## Would I put this model in front of a security analyst?
 
-Each experiment runs locally with synthetic data. The tests compare the published tables with a fresh run. You can inspect the evidence directly on GitHub.
+**Three investigations a day.** I compared a nearest-neighbor model with two simple rules across 192 synthetic sign-in windows. Then I simulated a legitimate application rollout.
 
-<details>
-<summary>Em português · Por onde começar</summary>
+[![Before the rollout the model found 8 of 12 labeled cases. During the rollout it found 1. The median rule tied it in both periods.](https://raw.githubusercontent.com/efadder/microsoft-sentinel-detection-library/eb3def4ca84c7954b967ea3ee913ab7160507202/behavior.svg)](https://github.com/efadder/microsoft-sentinel-detection-library/blob/main/BEHAVIOR.md)
 
-Sou arquiteto de cibersegurança e investigo como decisões de software, identidade e infraestrutura podem afetar o negócio. Os exemplos acima mostram quando suspender uma ação, pedir revisão ou liberar uma mudança dentro do escopo avaliado.
+**My decision** · Keep the model in observation mode. On day 19, routine activity took every review slot. A user with sixteen failures never reached the analyst. Even before the rollout, a median rule matched the model's hit count.
 
-Para explorar segurança de aplicações, veja [como uma exceção perde a validade](https://github.com/efadder/secure-code-review#impact-and-retest). Para uma conversa com a liderança, compare [custo esperado e probabilidade de perda acima do limite](https://github.com/efadder/cloud-security-dashboard#impact-and-retest). Todos os dados são fictícios. Cada guia em português traz um teste prático, o resultado esperado e uma forma de contestar a conclusão.
+[Inspect day 19](https://github.com/efadder/microsoft-sentinel-detection-library/blob/main/QUEUE.md) · [Read the Python](https://github.com/efadder/microsoft-sentinel-detection-library/blob/main/behavior.py) · [Challenge the tests](https://github.com/efadder/microsoft-sentinel-detection-library/blob/main/test_behavior.py)
 
-</details>
+### Two more decisions to test
+
+| If you work in… | Try this | What the experiment shows |
+|---|---|---|
+| Identity governance | [Give a payment preparer approval rights](https://github.com/efadder/entra-id-security-toolkit#can-normal-behavior-override-conflicting-access) | Even routine behavior leaves the conflict on hold. Missing telemetry requires review. |
+| AI governance | [Change only the evaluation dataset](https://github.com/efadder/ai-security-governance#what-exactly-did-the-reviewer-approve) | The summary reads exactly the same. The broker rejects the old approval. |
+
+## Em português
+
+Investigo como uma mudança técnica pode afetar pagamentos, acessos e decisões de negócio. No [experimento de detecção](https://github.com/efadder/microsoft-sentinel-detection-library/blob/main/GUIA.md), um novo aplicativo muda o comportamento legítimo dos usuários. Com três vagas diárias para investigação, o modelo passa de oito acertos para um em doze casos. A mediana empata nas duas etapas. O exemplo mostra como testar se a complexidade adicional compensa.
+
+Para revisar permissões, veja [os nove cenários de identidade](https://github.com/efadder/entra-id-security-toolkit/blob/main/triage.py). Para avaliar investimentos, compare [custo esperado e probabilidade de perda acima do limite](https://github.com/efadder/cloud-security-dashboard#impact-and-retest). Os exemplos usam dados fictícios e rodam localmente.
 
 ## Public projects
 
@@ -54,14 +60,14 @@ Open `local/retest/index.html` for a before-and-after review. Each report lists 
 
 [Downloadable portfolio](https://github.com/efadder/security-architecture-library/blob/main/portfolio.html) · Save the HTML file and open it locally to explore all ten cases and the investment simulator.
 
-## GreatenX · Work in progress
+## GreatenX
 
 I’m building two private research projects. Both use synthetic examples to make decisions easier to inspect and challenge.
 
 | Project | Question | What I test |
 |---|---|---|
 | **GRI** · GreatenX Risk Intelligence | Did a change introduce a second payment or just a second attempt? | Replay a settlement, count committed effects and withhold judgment when the ledger is unavailable. |
-| **GABI** · Market intelligence | Does a new market signal justify action? | Compare evidence, competing explanations, timing and conflicts of interest before recommending further research. |
+| **GABI** · Market intelligence | Is an inbound request worth reviewing? | Check permission, evidence, competing explanations and delivery capacity before a human decision. |
 
 ## How I make engineering decisions
 
